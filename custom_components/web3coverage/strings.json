@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "web3coverage crypto",
+        "description": "Choose the coins to track. Separate symbols with commas.",
+        "data": { "symbols": "Symbols" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach web3coverage.com. Try again later.",
+      "no_symbols": "Enter at least one symbol, for example BTC."
+    },
+    "abort": { "already_configured": "web3coverage is already set up." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "web3coverage crypto",
+        "description": "Choose the coins to track. Separate symbols with commas.",
+        "data": { "symbols": "Symbols" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach web3coverage.com. Try again later.",
+      "no_symbols": "Enter at least one symbol, for example BTC."
+    }
+  }
+}

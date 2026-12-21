@@ -1,0 +1,12 @@
+{
+  "domain": "web3coverage",
+  "name": "web3coverage crypto",
+  "codeowners": ["@web3coverage"],
+  "config_flow": true,
+  "documentation": "https://github.com/web3coverage/homeassistant-web3coverage",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/web3coverage/homeassistant-web3coverage/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
