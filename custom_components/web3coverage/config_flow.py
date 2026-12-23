@@ -19,9 +19,11 @@ async def _validate(hass, raw: str) -> tuple[str | None, dict[str, str]]:
     if not symbols:
         return None, {CONF_SYMBOLS: "no_symbols"}
     try:
-        await Web3coverageClient(async_get_clientsession(hass)).call_tool("get_crypto_prices", {"symbols": symbols})
+        data = await Web3coverageClient(async_get_clientsession(hass)).call_tool("get_crypto_prices", {"symbols": symbols})
     except Web3coverageError:
         return None, {"base": "cannot_connect"}
+    if not data.get("coins"):
+        return None, {CONF_SYMBOLS: "unknown_symbols"}
     return ",".join(symbols), {}
 
 

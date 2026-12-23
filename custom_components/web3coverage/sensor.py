@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from homeassistant.components.sensor import SensorEntity, SensorStateClass
@@ -28,6 +29,13 @@ def tag(url: str | None) -> str | None:
     query = dict(parse_qsl(parts.query))
     query.update({"utm_source": "homeassistant", "utm_medium": "addon"})
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+
+
+def price_precision(price: float | None) -> int:
+    """Two decimals from $1 up, four significant digits below, so $0.000004916 is not shown as 0.00."""
+    if not price or price <= 0 or price >= 1:
+        return 2
+    return 3 - math.floor(math.log10(price))
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -62,13 +70,12 @@ class CoinPriceSensor(_Base):
 
     _attr_native_unit_of_measurement = "USD"
     _attr_icon = "mdi:currency-usd"
-    _attr_suggested_display_precision = 2
-
     def __init__(self, coordinator: Web3coverageCoordinator, entry: ConfigEntry, symbol: str) -> None:
         super().__init__(coordinator, entry)
         self._symbol = symbol
         self._attr_unique_id = f"{entry.entry_id}_price_{symbol.lower()}"
         self._attr_name = f"{symbol} price"
+        self._attr_suggested_display_precision = price_precision(self.native_value)
 
     @property
     def _coin(self) -> dict[str, Any] | None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from typing import Any
 
@@ -41,9 +42,12 @@ class Web3coverageClient:
                 if resp.status >= 400:
                     raise Web3coverageError(f"HTTP {resp.status}")
                 text = await resp.text()
-        except aiohttp.ClientError as err:
-            raise Web3coverageError(str(err)) from err
-        body = _parse(text)
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            raise Web3coverageError(str(err) or "Timeout") from err
+        try:
+            body = _parse(text)
+        except ValueError as err:
+            raise Web3coverageError("Unexpected response") from err
         data = (body.get("result") or {}).get("structuredContent")
         if body.get("error") or not data:
             raise Web3coverageError((body.get("error") or {}).get("message", "No data"))

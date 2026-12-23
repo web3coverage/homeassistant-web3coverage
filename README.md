@@ -9,7 +9,9 @@ Crypto prices and market stats from [web3coverage.com](https://web3coverage.com/
 - Total market cap in USD.
 - BTC dominance in percent.
 
-Data refreshes every 5 minutes.
+Data refreshes every 5 minutes. Coins from the top 100 by market cap are covered. A coin that leaves the top 100 becomes unavailable.
+
+Requires Home Assistant 2024.12 or newer.
 
 ## Install
 
